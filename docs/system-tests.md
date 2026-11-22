@@ -50,10 +50,10 @@ Do a **clean start**, so every test begins with no data:
 | ST-UC1-S4-01 | Instructor | Delete an expense<br>**Technique:** REQ<br>**Preconditions:** ST-UC1-S1-01 done<br>**Input:** Click **Delete** on `Rent`. Then refresh the page | The row disappears and stays gone after the refresh. "No expenses found." is shown |  |
 | ST-UC2-S1-01 | Instructor | Add a valid salary<br>**Technique:** REQ<br>**Input:** Pay date `2026-11-01`, amount `3000`. Click **Add salary** | Row `Nov 2026 · 3000.00` appears. The form clears |  |
 | ST-UC2-S1-02 | Instructor | Negative amount<br>**Technique:** DT<br>**Input:** Pay date `2026-11-01`, amount `-500`. Click **Add salary** | Browser shows "Value must be greater than or equal to 0.01." Nothing is added |  |
-|  |  | TODO (UC-2): Add a salary whose amount has more than 2 decimals |  |  |
-|  |  | TODO (UC-2): Edit a salary |  |  |
-|  |  | TODO (UC-2): Delete a salary |  |  |
-|  |  | TODO (UC-2): Pay date left empty |  |  |
+| ST-UC2-S1-03 | Theo | Add a salary whose amount has more than 2 decimals<br>**Technique:** EC<br>**Input:** amount `3.1415`, Pay date `2025-09-10`, Click **Add Salary**. | Row appears, salary amount is rounded to `3.14` |  |
+| ST-UC2-S3-01 | Theo | Edit a salary<br>**Technique:** REQ<br>**Preconditions:** ST-UC2-S1-01 done<br>**Input:** Click **Edit** amount `38.17`, Pay date `2025-09-10`, Click **Save Salary**. | Row now shows `38.17`, Salary form returns to "add" mode | |
+| ST-UC2-S4-01 | Theo | Delete a salary<br>**Technique:** REQ<br>**Preconditions:** ST-UC2-S1-01 done<br>**Input:** Click **Delete** | The Row dissapears and stays gone after refresh |  |
+| ST-UC2-S1-03 | Theo | TODO (UC-2): Pay date left empty<br>**Technique:** REQ<br>**Input:** amount `17.38`, Click **Add Salary** | Browser shows "Date must be a valid date in the format YYYY-MM-DD". Nothing is added |  |
 |  |  | TODO (UC-3): Totals after adding a basic expense, an extra expense and a salary |  |  |
 |  |  | TODO (UC-3): No salaries saved |  |  |
 |  |  | TODO (UC-3): Expenses higher than salary (negative savings) |  |  |
