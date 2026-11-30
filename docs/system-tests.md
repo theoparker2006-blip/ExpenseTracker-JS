@@ -53,11 +53,11 @@ Do a **clean start**, so every test begins with no data:
 | ST-UC2-S1-03 | Theo | Add a salary whose amount has more than 2 decimals<br>**Technique:** EC<br>**Input:** amount `3.1415`, Pay date `2025-09-10`, Click **Add Salary**. | Row appears, salary amount is rounded to `3.14` |  |
 | ST-UC2-S3-01 | Theo | Edit a salary<br>**Technique:** REQ<br>**Preconditions:** ST-UC2-S1-01 done<br>**Input:** Click **Edit** amount `38.17`, Pay date `2025-09-10`, Click **Save Salary**. | Row now shows `38.17`, Salary form returns to "add" mode | |
 | ST-UC2-S4-01 | Theo | Delete a salary<br>**Technique:** REQ<br>**Preconditions:** ST-UC2-S1-01 done<br>**Input:** Click **Delete** | The Row dissapears and stays gone after refresh |  |
-| ST-UC2-S1-03 | Theo | TODO (UC-2): Pay date left empty<br>**Technique:** REQ<br>**Input:** amount `17.38`, Click **Add Salary** | Browser shows "Date must be a valid date in the format YYYY-MM-DD". Nothing is added |  |
-|  |  | TODO (UC-3): Totals after adding a basic expense, an extra expense and a salary |  |  |
-|  |  | TODO (UC-3): No salaries saved |  |  |
-|  |  | TODO (UC-3): Expenses higher than salary (negative savings) |  |  |
-|  |  | TODO (UC-3): Summary updates after an expense is deleted |  |  |
+| ST-UC2-S1-03 | Theo | Pay date left empty<br>**Technique:** REQ<br>**Input:** amount `17.38`, Click **Add Salary** | Browser shows "Date must be a valid date in the format YYYY-MM-DD". Nothing is added |  |
+| ST-UC3-01 | Theo | TODO (UC-3): Totals after adding a basic expense, an extra expense and a salary<br>**Technique:** REQ<br>**Input:** amount `100`, Pay date `2026-11-30`, Click **Add Salary**, description `ADHD Meds`, amount `24`, category `Basic need`, Pay date `2026-11-30`, Click **Add Expense**, description `Castle Swimmer Hardcover`, amount `45.999`, category `Extra`, Pay date `2026-11-30`, Click **Add Expense** | Salary = 100.00, Basic Needs = 24.00, Extra = 46.00, Total spent = 70.00, Savings = 30.00 |  |
+| ST-UC3-A2-01 | Theo | TODO (UC-3): No salaries saved<br>**Technique:** REQ<br>**Input:** Click **Delete** (Salary) | Salary = 0.00 |  |
+| ST-UC3-A3-01 | Theo | TODO (UC-3): Expenses higher than salary (negative savings)<br>**Technique:** REQ<br>**Input:** (See previous tests) | Savings = -70.00 |  |
+| ST-UC3-02 | Theo | TODO (UC-3): Summary updates after an expense is deleted<br>**Technique:** REQ<br>**Input:**Click **Delete** (Expenses) | Salary = 0.00, Basic Needs = 24.00, Extra = 0.00, Total spent = 24.00, Savings = -24 |  |
 
 **Notes:**
 
