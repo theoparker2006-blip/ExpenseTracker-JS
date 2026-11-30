@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { SummaryService } from '../services/SummaryService.js'
 
 /**
  * Creates the route for /api/summary.
@@ -12,6 +13,12 @@ export function summaryRoutes(summaryService) {
 
   // TODO: Respond with the totals from summaryService.getSummary() (200):
   //       { salary, basic, extra, total, savings }
+
+  router.get('/', (req, res) => {
+    const summary = summaryService.getSummary();
+    res.json(summary);
+  })
+
   router.get('/', (req, res) => {
     res.status(501).json({ error: 'GET /api/summary is not implemented yet' });
   });
