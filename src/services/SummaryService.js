@@ -18,10 +18,27 @@ export class SummaryService {
    */
   getSummary() {
     // TODO: Add up the amounts of all salaries.
+    const eList = this.expenses.findAll();
+    const sList = this.salaries.findAll();
+    let salarySum = 0;
+    for (var i=0;i<sList.length;i++) {
+      salarySum += sList[i].amount;
+    }
     // TODO: Add up the expense amounts by category (basic and extra),
     //       and the overall total of all expenses.
+    let basicSum = 0;
+    let extraSum = 0;
+    for (var i=0;i<eList.length;i++) {
+       if (eList[i].category == 'extra') {
+        extraSum += eList[i].amount;
+       } else if (eList[i].category == 'basic') {
+        basicSum += eList[i].amount;
+       }
+    }
+    let total = basicSum + extraSum;
     // TODO: Calculate savings as total salary minus total expenses.
+    let savings = salarySum - total;
     // TODO: Round every total to 2 decimal places.
-    return { salary: 0, basic: 0, extra: 0, total: 0, savings: 0 };
+    return { salary: salarySum, basic: basicSum, extra: extraSum, total: total, savings: savings };
   }
 }
